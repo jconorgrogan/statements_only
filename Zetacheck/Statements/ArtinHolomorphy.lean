@@ -57,6 +57,6 @@ end ArtinLSeries
 def Statement : Prop :=
   ArtinLSeries.ArtinConjecture
 
-theorem statement : Statement := sorry
+-- (released `theorem statement : Statement := sorry` removed locally: open target, not asserted)
 
 end ArtinHolomorphy

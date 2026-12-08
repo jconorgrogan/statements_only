@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -21,6 +25,6 @@ def Compositum : Prop :=
 
 def Statement : Prop := Quotient ∧ Compositum
 
-theorem statement : Statement := sorry
+-- (released `theorem statement : Statement := sorry` removed locally: open target, not asserted)
 
 end DedekindConjecture

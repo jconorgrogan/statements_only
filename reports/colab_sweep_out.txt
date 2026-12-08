@@ -1,0 +1,27 @@
+=== COLAB L4 SHTUKA BACKTEST SUITE ===
+Primes <= 50000: 5133
+[CM union s=1 fields [3]] inert_frac=0.5027, payback Phi=0.4373, implied 1/Phi=2.2866 (pred 1/(1-2^-s)=2.0000)
+[CM union s=2 fields [3, 7]] inert_frac=0.7534, payback Phi=0.6455, implied 1/Phi=1.5491 (pred 1/(1-2^-s)=1.3333)
+[CM union s=3 fields [3, 7, 11]] inert_frac=0.8795, payback Phi=0.7101, implied 1/Phi=1.4082 (pred 1/(1-2^-s)=1.1429)
+[CM union s=5 fields [3, 7, 11, 19, 43]] inert_frac=0.9725, payback Phi=0.7449, implied 1/Phi=1.3425 (pred 1/(1-2^-s)=1.0323)
+
+--- TEST 2: Direct Frey-fiber supersingular payback up to p <= 4000 ---
+  CM control (1+1=2, lam=-1 ~ 1/2) | q=1.000 | ss=279/548 (p=1mod4 ss=0) | Phi=0.4136
+  1 + 8 = 9                        | q=1.226 | ss= 12/548 (p=1mod4 ss=0) | Phi=0.0601
+  5 + 27 = 32                      | q=1.019 | ss= 23/547 (p=1mod4 ss=0) | Phi=0.1038
+  3 + 125 = 128                    | q=1.427 | ss= 23/547 (p=1mod4 ss=0) | Phi=0.1038
+  1 + 2400 = 2401 (7^4)            | q=1.456 | ss= 11/546 (p=1mod4 ss=0) | Phi=0.0353
+  2 + 3^10*109 = 23^5 (Reyssat)    | q=1.630 | ss= 21/546 (p=1mod4 ss=0) | Phi=0.1152
+
+--- TEST 3: MilnorWood.HeightLe formal Laurent disk scale on y^N = X(X-a)(X+b)^(N-1) ---
+  N=2 (genus g=1): max_m log|coeff_m| / (m*N*log c) = 0.48753 (compare 1/N = 0.50000)
+  N=3 (genus g=2): max_m log|coeff_m| / (m*N*log c) = 0.32471 (compare 1/N = 0.33333)
+  N=5 (genus g=4): max_m log|coeff_m| / (m*N*log c) = 0.19715 (compare 1/N = 0.20000)
+  N=7 (genus g=6): max_m log|coeff_m| / (m*N*log c) = 0.14145 (compare 1/N = 0.14286)
+
+--- TEST 4: Weil explicit-formula prime-side quadratic form on S_3 Artin reps vs Davenport-Heilbronn ---
+  S_3 std rep for Q(cbrt(2)) (first 298 good primes): trace counts = {2: 45, 0: 152, -1: 101}
+  S_3 std rep for Q(cbrt(6)) (first 298 good primes): trace counts = {2: 44, 0: 152, -1: 102}
+  Davenport-Heilbronn normalization dh(1)=2.0000, dh(2)=0.5682, dh(3)=-0.5682, dh(6)=2.0000
+  DH multiplicativity defect |dh(6) - dh(2)*dh(3)| = 2.322804 (>0 => FAILS Euler/Frobenius axiom!)
+Done in 3.61s

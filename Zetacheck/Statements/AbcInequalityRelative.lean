@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -67,6 +71,6 @@ def AllDegrees : Prop :=
 def Statement : Prop :=
   RelativeForm ∧ AllDegrees
 
-theorem statement : Statement := sorry
+-- (released `theorem statement : Statement := sorry` removed locally: open target, not asserted)
 
 end AbcInequalityRelative
